@@ -40,16 +40,6 @@ footer{display:grid;grid-template-columns:1fr;gap:.55em}nav{display:grid;grid-te
       <p id="detailText"></p>
     </article>
   </section>
-  <figure id="imagePanel">
-    <div class="frame" id="frame">
-      <img id="sceneImage" src="./laba-exhibit.jpg" alt="彩印纸板民居内叠放着包粘豆包、煮腊八粥的红色剪纸。">
-      <div class="shutters" aria-hidden="true"><span></span><span></span></div>
-    </div>
-    <figcaption class="frame-caption">
-      <span class="figure-info" id="imageCaption">装置效果图 · 剪纸图案为示意</span>
-      <button class="primary" id="windowButton" type="button" aria-controls="frame" aria-expanded="true">合上纸窗</button>
-    </figcaption>
-  </figure>
   <figure id="filmPanel" hidden>
     <div class="media-box video-box">
       <video id="labaVideo" controls playsinline preload="metadata" aria-label="腊八动画">此浏览器无法播放 MP4 视频。</video>
@@ -88,12 +78,9 @@ const byId = id => document.getElementById(id);
 const tabs = byId("topics");
 const video = byId("labaVideo");
 const audio = byId("dialogueAudio");
-const frame = byId("frame");
-const windowButton = byId("windowButton");
 const full = byId("fullscreen");
 const panels = [
   {id:"filmPanel", label:"看动画", heading:"腊八动画", text:"点播放器的播放键，观看腊八短片。"},
-  {id:"imagePanel", label:"看成品", heading:"纸板隧道里的腊八", text:"窗外是彩印纸板民居，窗内的豆包、粥锅和远处雪村由几张透明剪纸夹片叠成。"},
   {id:"audioPanel", label:"听对话", heading:"听一家人唠腊八", text:"听孩子问灶上煮啥、妈妈招呼一家人包豆包。"},
   {id:"readingPanel", label:"读民俗", heading:"从腊八粥说起", text:"了解腊八喝粥的节俗，以及新宾永陵进了腊月怎样备年。"}
 ];
@@ -123,13 +110,6 @@ panels.forEach((panel, index) => {
   tabs.append(button);
 });
 
-windowButton.addEventListener("click", () => {
-  const open = !frame.classList.toggle("closed");
-  windowButton.textContent = open ? "合上纸窗" : "打开纸窗";
-  windowButton.setAttribute("aria-expanded", String(open));
-  byId("sceneImage").setAttribute("aria-hidden", String(!open));
-  byId("imageCaption").textContent = open ? "装置效果图 · 剪纸图案为示意" : "打开纸窗，看看里面的年景";
-});
 
 document.addEventListener("keydown", event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -156,7 +136,7 @@ full.addEventListener("click", async () => {
 document.addEventListener("fullscreenchange", () => {
   full.textContent = document.fullscreenElement ? "退出全屏" : "全屏";
 });
-selectPanel(1);
+selectPanel(0);
 </script>
 </body>
 </html>
