@@ -18,8 +18,8 @@
   --rule: #d6a769;
   --serif: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
   --sans: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
-  --paper-laba: none;
-  --paper-market: none;
+  --paper-laba: url("./xiaonian.jpg");
+  --paper-market: url("./market.jpg");
 }
 
 * { box-sizing: border-box; }
@@ -253,14 +253,14 @@ footer p { margin: 0; text-align: center; color: var(--muted); font-size: .8em; 
   </section>
   <figure id="filmPanel">
     <div class="media-box video-box">
-      <video id="folkVideo" controls playsinline preload="metadata" aria-label="小年送灶神动画">此浏览器无法播放 MP4 视频。</video>
+      <video id="folkVideo" src="./xiaonian.mp4" controls playsinline preload="metadata" aria-label="小年送灶神动画">此浏览器无法播放 MP4 视频。</video>
     </div>
     <figcaption class="media-note">小年送灶神动画</figcaption>
   </figure>
   <section class="media-panel" id="audioPanel" hidden aria-labelledby="audioTitle">
     <div class="media-box audio-box">
       <h2 id="audioTitle">小年这天，灶台边的对话</h2>
-      <audio id="dialogueAudio" controls preload="metadata" aria-label="小年情景对话"></audio>
+      <audio id="dialogueAudio" controls preload="metadata" src="./dialogue.mp3" aria-label="小年情景对话"></audio>
       <div class="transcript" aria-label="对话文字稿">
         <p><b>孩子</b>奶！你搁灶台上摆啥呢？</p>
         <p><b>奶奶</b>灶糖呗。今儿小年，咱得送灶王爷。</p>
@@ -346,26 +346,6 @@ document.addEventListener("fullscreenchange", () => {
   full.textContent = document.fullscreenElement ? "退出全屏" : "全屏";
 });
 selectPanel(0);
-</script>
-<script>
-const exhibitAssets = [{"mime":"image/png","paths":["media/0-0.txt","media/0-1.txt","media/0-2.txt","media/0-3.txt","media/0-4.txt"]},{"mime":"image/jpeg","paths":["media/1-0.txt"]},{"mime":"video/mp4","paths":["media/2-0.txt","media/2-1.txt","media/2-2.txt","media/2-3.txt","media/2-4.txt","media/2-5.txt","media/2-6.txt","media/2-7.txt","media/2-8.txt","media/2-9.txt","media/2-10.txt","media/2-11.txt","media/2-12.txt","media/2-13.txt","media/2-14.txt","media/2-15.txt","media/2-16.txt","media/2-17.txt","media/2-18.txt"]},{"mime":"audio/mpeg","paths":["media/3-0.txt"]}];
-async function loadExhibitAsset(asset) {
-  const slices = await Promise.all(asset.paths.map(async path => {
-    const response = await fetch(path);
-    if (!response.ok) throw new Error(String(response.status));
-    return Uint8Array.from(atob(await response.text()), c => c.charCodeAt(0));
-  }));
-  return URL.createObjectURL(new Blob(slices, {type:asset.mime}));
-}
-async function attachMedia(index, element) {
-  try { element.src = await loadExhibitAsset(exhibitAssets[index]); }
-  catch { element.closest('figure,section').querySelector('.media-note').textContent = '媒体加载失败，请刷新网页重试。'; }
-}
-attachMedia(2, document.getElementById('folkVideo'));
-attachMedia(3, document.getElementById('dialogueAudio'));
-['--paper-laba','--paper-market'].forEach(async (name,i) => {
-  try { const url = await loadExhibitAsset(exhibitAssets[i]); document.documentElement.style.setProperty(name, 'url("' + url + '")'); } catch {}
-});
 </script>
 </body>
 </html>
