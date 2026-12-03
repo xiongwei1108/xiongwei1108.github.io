@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="看腊月二十三的动画，听灶台边的对话，了解小年送灶神的民俗。">
+<title>满乡年韵 · 腊月二十三</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #fff4df;
+  --paper-light: #fff9ee;
+  --ink: #352319;
+  --muted: #68483a;
+  --red: #9b201b;
+  --dark-red: #631a15;
+  --gold: #eec77d;
+  --rule: #d6a769;
+  --serif: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --sans: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --paper-laba: none;
+  --paper-market: none;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 50% 36%, #fffaf0 10%, #fff2d9 70%, #f4dbb4 100%),
+    var(--paper);
+  font: clamp(16px, 1.2vw, 24px)/1.6 var(--sans);
+}
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: .13;
+  pointer-events: none;
+  content: "";
+  background-image: var(--paper-laba), var(--paper-market);
+  background-size: clamp(380px, 46vw, 820px) auto, clamp(380px, 40vw, 730px) auto;
+  background-position: left -10vw bottom -11vw, right -11vw top -9vw;
+  background-repeat: no-repeat;
+  mix-blend-mode: multiply;
+}
+body { isolation: isolate; }
+button { color: inherit; font: inherit; cursor: pointer; }
+button:focus-visible, video:focus-visible, audio:focus-visible {
+  outline: 3px solid #244638;
+  outline-offset: 4px;
+}
+.shell {
+  width: min(92%, 1840px);
+  min-height: 100svh;
+  margin: auto;
+  padding: clamp(17px, 3.25vh, 44px) 0 15px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(18px, 2.8vh, 43px);
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(12px, 1.9vh, 25px) clamp(14px, 2.3vw, 45px);
+  color: #fff1d4;
+  background: radial-gradient(ellipse at 5% 0, #ad3021 2%, transparent 65%), linear-gradient(110deg, #821d18, #6a1715 68%, #91241b);
+  border: 1px solid #d3a55c;
+  outline: 1px solid #fff1d0;
+  outline-offset: -5px;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px #671e1729;
+}
+.identity { display: flex; align-items: center; gap: .95em; min-width: 0; }
+.identity strong { display: block; font: 700 1.57em/1.2 var(--serif); letter-spacing: .12em; }
+.identity small { display: block; margin-top: .24em; color: #ffdca3; font-size: .80em; }
+.seal {
+  position: relative;
+  flex: 0 0 auto;
+  width: 2.05em;
+  height: 1.66em;
+  margin: .33em 0 .47em;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #f6ce7b;
+  border-radius: 42% / 41%;
+  background: radial-gradient(ellipse at top, #dc4835, #bb2420 69%, #93201b);
+  box-shadow: inset .29em 0 #921d243d, inset -.29em 0 #921d243d, 0 3px 6px #2d0c174d;
+  color: #fff1c8;
+  font: 700 1.65em/1 var(--serif);
+  text-shadow: 0 1px #852b14;
+}
+.seal::before {
+  position: absolute;
+  z-index: 1;
+  width: .99em;
+  height: .14em;
+  left: 50%;
+  top: -.13em;
+  border-radius: 2px;
+  background: #f2c773;
+  box-shadow: 0 1.64em #f2c773;
+  transform: translateX(-50%);
+  content: "";
+}
+.seal::after {
+  position: absolute;
+  width: .32em;
+  height: .30em;
+  top: calc(100% + .07em);
+  left: 50%;
+  border-top: 2px solid #f6d791;
+  border-radius: 0 0 15% 15%;
+  background: repeating-linear-gradient(90deg,#edba62 0 1px,#a13e28 1px 2px);
+  transform: translateX(-50%);
+  content: "";
+}
+.utility {
+  flex: 0 0 auto;
+  padding: .41em .85em;
+  border: 1px solid #f1cd83aa;
+  border-radius: 5px;
+  background: #67201a88;
+  color: #fff1d4;
+  white-space: nowrap;
+}
+.utility:hover { background: #501914; }
+.utility:focus-visible { outline-color: #ffe0a2; }
+main {
+  display: grid;
+  grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr);
+  align-items: center;
+  column-gap: clamp(25px, 4.1vw, 84px);
+}
+.copy { min-width: 0; padding: .45em 0; }
+.time { color: #84261b; margin: 0 0 .5em; font-weight: 700; letter-spacing: .17em; font-size: .83em; }
+h1 {
+  margin: 0 0 .27em;
+  color: var(--dark-red);
+  font: 700 clamp(42px, 5.25vw, 100px)/1.14 var(--serif);
+  letter-spacing: .04em;
+}
+.lead { margin: 0 0 .95em; max-width: 24em; color: var(--muted); }
+.topics { display: flex; flex-wrap: wrap; gap: .48em; margin: 0 0 .88em; }
+.topic {
+  min-height: 42px;
+  padding: .39em .8em;
+  border: 1px solid #bd7560;
+  border-radius: 5px;
+  background: #fff9ec;
+  color: #771e17;
+  font-size: .92em;
+  font-weight: 600;
+}
+.topic:hover { background: #f4dfb9; }
+.topic[aria-pressed="true"] {
+  border-color: #8c2118;
+  background: var(--red);
+  box-shadow: inset 0 0 0 1px #f1be7466;
+  color: #fff5de;
+}
+.detail {
+  max-width: 26em;
+  min-height: 5.15em;
+  padding: .62em .85em;
+  border-left: 3px solid #af3a2a;
+  background: linear-gradient(90deg, #f8e4c7, #fff9ee99 90%);
+}
+.detail h2 {
+  margin: 0 0 .22em;
+  font: 700 1.15em/1.35 var(--serif);
+  color: var(--dark-red);
+}
+.detail p { margin: 0; font-size: .91em; }
+figure { margin: 0; min-width: 0; }
+.media-panel { min-width: 0; }
+.media-box {
+  position: relative;
+  aspect-ratio: 16/10;
+  padding: 7px;
+  overflow: hidden;
+  border: 1px solid #c99553;
+  border-radius: 9px;
+  background: var(--paper-light);
+  box-shadow: 0 13px 28px #5d2b1b26, inset 0 0 0 4px #9c3729, inset 0 0 0 6px #e7bd75;
+}
+.video-box { background: #281613; }
+.video-box video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  object-fit: contain;
+  background: #201612;
+}
+.media-note { margin: .55em 0 0; color: var(--muted); font-size: .78em; }
+.audio-box, .reading-box { padding: clamp(20px, 3vw, 54px); overflow: auto; }
+.audio-box h2, .reading-box h2 {
+  margin: 0 0 .55em;
+  color: var(--dark-red);
+  font: 700 1.4em/1.3 var(--serif);
+}
+.audio-box audio { width: 100%; min-height: 48px; }
+.reading-box p { margin: 0 0 .7em; }
+.transcript { margin-top: .55em; }
+.transcript p { margin: .34em 0; font-size: .86em; }
+.transcript b { margin-right: .5em; color: #87291d; }
+footer {
+  position: relative;
+  border-top: 1px solid #c591586c;
+  padding: .48em 0 0;
+}
+footer p { margin: 0; text-align: center; color: var(--muted); font-size: .8em; }
+@media (min-width: 761px) and (max-height: 760px) {
+  .shell { gap: 14px; padding-top: 14px; }
+  h1 { font-size: clamp(36px, 4.6vw, 75px); }
+  .media-box { max-height: 53vh; }
+  .audio-box, .reading-box { padding: 1em 1.45em; }
+}
+@media (max-width: 760px) {
+  .shell { width: calc(100% - 32px); gap: 20px; }
+  main { grid-template-columns: minmax(0,1fr); row-gap: 16px; }
+  .copy { padding: 0; }
+  .lead { max-width: 37em; }
+  h1 { font-size: 2.7em; }
+  .detail { min-height: 0; }
+  .audio-box, .reading-box { aspect-ratio: auto; min-height: 14em; }
+  body::before { opacity: .08; background-position: left -45vw bottom -50px, right -55vw top -45px; }
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="identity"><span class="seal" aria-hidden="true">年</span><div><strong>满乡年韵</strong><small>辽宁新宾 · 满族春节民俗</small></div></div>
+  <button class="utility" id="fullscreen" type="button">全屏</button>
+</header>
+<main id="main">
+  <section class="copy" aria-labelledby="sceneTitle">
+    <p class="time">新宾 · 小年</p>
+    <h1 id="sceneTitle">腊月二十三</h1>
+    <p class="lead">腊月二十三，过小年。擦亮灶台，摆上一碟灶糖，一家人在送灶的习俗中迎接新年。</p>
+    <div class="topics" id="topics" role="group" aria-label="腊月二十三展页内容"></div>
+    <article class="detail" aria-live="polite">
+      <h2 id="detailTitle"></h2>
+      <p id="detailText"></p>
+    </article>
+  </section>
+  <figure id="filmPanel">
+    <div class="media-box video-box">
+      <video id="folkVideo" controls playsinline preload="metadata" aria-label="小年送灶神动画">此浏览器无法播放 MP4 视频。</video>
+    </div>
+    <figcaption class="media-note">小年送灶神动画</figcaption>
+  </figure>
+  <section class="media-panel" id="audioPanel" hidden aria-labelledby="audioTitle">
+    <div class="media-box audio-box">
+      <h2 id="audioTitle">小年这天，灶台边的对话</h2>
+      <audio id="dialogueAudio" controls preload="metadata" aria-label="小年情景对话"></audio>
+      <div class="transcript" aria-label="对话文字稿">
+        <p><b>孩子</b>奶！你搁灶台上摆啥呢？</p>
+        <p><b>奶奶</b>灶糖呗。今儿小年，咱得送灶王爷。</p>
+        <p><b>孩子</b>这糖可黏牙了！灶王爷也爱吃啊？</p>
+        <p><b>奶奶</b>老辈儿都说，嘴里甜了，上天好替咱多说两句好话。</p>
+        <p><b>孩子</b>那……我能尝一小块儿不？</p>
+        <p><b>奶奶</b>成，给你掰一块儿。慢点儿嚼，别粘牙！</p>
+      </div>
+    </div>
+    <p class="media-note">原创情景对话 · 辽宁口音合成配音</p>
+  </section>
+  <section class="media-panel" id="readingPanel" hidden aria-labelledby="readingTitle">
+    <div class="media-box reading-box">
+      <h2 id="readingTitle">小年与送灶神</h2>
+      <p>在新宾所在的东北地区，腊月二十三通常称为“小年”。旧时有些人家会收拾灶台，备上一碟灶糖，祭送灶神，也称“送灶王爷”。具体做法因地而异。</p>
+      <p>民间传说，灶神会在岁末上天禀报一家人的情况。献上甜黏的灶糖，寄托了人们盼望灶神“上天言好事”的心愿。过了小年，扫屋、备年货等忙年活动也接连展开。</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p id="keyboardHelp">点击或触屏选择 · 方向键选择内容 · 回车确认</p>
+</footer>
+</div>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const tabs = byId("topics");
+const video = byId("folkVideo");
+const audio = byId("dialogueAudio");
+const full = byId("fullscreen");
+const panels = [
+  {id:"filmPanel", label:"看动画", heading:"小年送灶神", text:"点播放器的播放键，观看腊月二十三动画。"},
+  {id:"audioPanel", label:"听对话", heading:"听祖孙唠小年", text:"听听祖孙俩怎样准备灶糖、聊起送灶神。"},
+  {id:"readingPanel", label:"读民俗", heading:"腊月二十三过小年", text:"了解送灶、灶糖和小年备年的寓意。"}
+];
+
+function selectPanel(index) {
+  const selected = panels[index];
+  panels.forEach((panel, i) => {
+    byId(panel.id).hidden = index !== i;
+    tabs.children[i].setAttribute("aria-pressed", String(index === i));
+  });
+  byId("detailTitle").textContent = selected.heading;
+  byId("detailText").textContent = selected.text;
+  if (selected.id !== "filmPanel") video.pause();
+  if (selected.id !== "audioPanel") audio.pause();
+
+}
+
+panels.forEach((panel, index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "topic";
+  button.textContent = panel.label;
+  button.setAttribute("aria-controls", panel.id);
+  button.addEventListener("click", () => selectPanel(index));
+  tabs.append(button);
+});
+
+document.addEventListener("keydown", event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.target === video || event.target === audio) return;
+  const step = {ArrowLeft:-1, ArrowUp:-1, ArrowRight:1, ArrowDown:1}[event.key];
+  if (!step) return;
+  event.preventDefault();
+  const buttons = Array.from(tabs.children);
+  const focused = buttons.indexOf(document.activeElement);
+  const next = focused < 0 ? buttons.findIndex(button => button.getAttribute("aria-pressed") === "true")
+    : (focused + step + buttons.length) % buttons.length;
+  buttons[next].focus({preventScroll:true});
+});
+
+full.hidden = !document.fullscreenEnabled;
+full.addEventListener("click", async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    byId("keyboardHelp").textContent = "可用浏览器的全屏功能进入全屏（电脑通常按 F11）。";
+  }
+});
+document.addEventListener("fullscreenchange", () => {
+  full.textContent = document.fullscreenElement ? "退出全屏" : "全屏";
+});
+selectPanel(0);
+</script>
+<script>
+const exhibitAssets = [{"mime":"image/png","paths":["media/0-0.txt","media/0-1.txt","media/0-2.txt","media/0-3.txt","media/0-4.txt"]},{"mime":"image/jpeg","paths":["media/1-0.txt"]},{"mime":"video/mp4","paths":["media/2-0.txt","media/2-1.txt","media/2-2.txt","media/2-3.txt","media/2-4.txt","media/2-5.txt","media/2-6.txt","media/2-7.txt","media/2-8.txt","media/2-9.txt","media/2-10.txt","media/2-11.txt","media/2-12.txt","media/2-13.txt","media/2-14.txt","media/2-15.txt","media/2-16.txt","media/2-17.txt","media/2-18.txt"]},{"mime":"audio/mpeg","paths":["media/3-0.txt"]}];
+async function loadExhibitAsset(asset) {
+  const slices = await Promise.all(asset.paths.map(async path => {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error(String(response.status));
+    return Uint8Array.from(atob(await response.text()), c => c.charCodeAt(0));
+  }));
+  return URL.createObjectURL(new Blob(slices, {type:asset.mime}));
+}
+async function attachMedia(index, element) {
+  try { element.src = await loadExhibitAsset(exhibitAssets[index]); }
+  catch { element.closest('figure,section').querySelector('.media-note').textContent = '媒体加载失败，请刷新网页重试。'; }
+}
+attachMedia(2, document.getElementById('folkVideo'));
+attachMedia(3, document.getElementById('dialogueAudio'));
+['--paper-laba','--paper-market'].forEach(async (name,i) => {
+  try { const url = await loadExhibitAsset(exhibitAssets[i]); document.documentElement.style.setProperty(name, 'url("' + url + '")'); } catch {}
+});
+</script>
+</body>
+</html>
