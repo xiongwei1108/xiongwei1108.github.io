@@ -341,7 +341,9 @@ buttons.forEach((button, index) => {
 function playFrom(time) {
   select(0);
   video.currentTime = time;
-  video.play().catch(() => { byId('help').textContent = '请点播放器上的播放键继续观看。'; });
+  video.play().catch(error => {
+    if (error.name !== 'AbortError') byId('help').textContent = '请点播放器上的播放键继续观看。';
+  });
   video.focus({preventScroll: true});
 }
 byId('replay').addEventListener('click', () => playFrom(0));
