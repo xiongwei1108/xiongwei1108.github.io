@@ -232,6 +232,10 @@ footer p { margin: 0; text-align: center; color: var(--muted); font-size: .8em; 
   body::before { opacity: .08; background-position: left -45vw bottom -50px, right -55vw top -45px; }
 }
 
+.series { display: flex; justify-content: center; flex-wrap: wrap; gap: .25em .8em; margin: 0 0 .45em; }
+.series a { color: #84261b; padding: .3em .1em; text-underline-offset: .18em; font-size: .82em; }
+.series [aria-current="page"] { font-weight: 700; text-decoration: none; }
+.series a:focus-visible { outline: 3px solid #244638; outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -281,6 +285,9 @@ footer p { margin: 0; text-align: center; color: var(--muted); font-size: .8em; 
   </section>
 </main>
 <footer>
+  <nav class="series" aria-label="更多满乡年韵页面">
+    <a href="../">腊月初八</a> <a href="../xiaonian/" aria-current="page">小年</a> <a href="../gan-nian-ji/">赶年集</a> <a href="../sha-nian-zhu/">杀年猪</a> <a href="../layue24/">二十四</a> <a href="../layue25/">二十五</a> <a href="../layue26/">二十六</a> <a href="../layue27/">二十七</a> <a href="../layue28/">二十八</a> <a href="../layue29/">二十九</a> <a href="../chuxi-day/">除夕日</a> <a href="../chuxi-night/">除夕夜</a> <a href="../chuyi/">正月初一</a> <a href="../chuer/">正月初二</a> <a href="../chuwu/">正月初五</a> <a href="../yuanxiao/">正月十五</a>
+  </nav>
   <p id="keyboardHelp">点击或触屏选择 · 方向键选择内容 · 回车确认</p>
 </footer>
 </div>
